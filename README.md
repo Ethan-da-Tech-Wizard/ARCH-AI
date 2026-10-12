@@ -1,48 +1,35 @@
-<h1 align="center">Arch Wizard</h1>
-<p align="center"><b>A friendly, safety-first walkthrough for installing Arch Linux.</b></p>
-<p align="center">
-<img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
-<img alt="Platforms" src="https://img.shields.io/badge/apps-C%23%20%7C%20Go%20%7C%20Flutter-informational">
-<img alt="Offline" src="https://img.shields.io/badge/works-offline-success">
-</p>
+# Arch Wizard
 
-Arch Linux is powerful, but the install is intimidating. Arch Wizard turns it into a guided, click-through experience that explains each step, maps your disks and devices, and gates risky actions behind clear safety checks, so you do not wipe the wrong drive.
+Guided Arch Linux installation walkthroughs with device checks, disk-risk explanations, and offline reference material.
 
-## Highlights
+**Status:** Multi-implementation installation guide  
+**Built with:** C# / Avalonia, Go, Flutter, HTML
 
-- **Guided walkthrough:** plain-language steps instead of a wall of wiki pages.
-- **Safety wizard:** setup profile, device mapping and disk-risk gates before anything destructive.
-- **Offline friendly:** bundles a lite copy of the Arch Wiki so it works without a connection.
-- **No account, no admin rights, no installer** for the browser version.
-- **Several implementations:** C# (Avalonia), Go, Flutter and the original legacy browser app.
+[Project guide](docs/PROJECT_GUIDE.md) · [Every file explained](docs/FILE_GUIDE.md) · [Licenses and dependencies](docs/LICENSE_REVIEW.md)
 
-## Repository map
+## Start here
 
-| Path | What lives there |
-|---|---|
-| `apps/arch-wizard-csharp` | C# desktop app |
-| `apps/arch-wizard-go` | Go implementation |
-| `apps/arch-wizard-flutter` | Flutter implementation |
-| `apps/arch-wizard-legacy` | Original single-page browser walkthrough |
-| `offline-sources/arch-wiki-lite` | Offline Arch Wiki excerpts |
-| `docs/` | Safety wizard plan, Avalonia migration plan, VM test plan and run log |
-| `SOURCE_UPDATE_PROCESS.md` | How to re-check official Arch sources |
+- [PROJECT_NOTES.md](PROJECT_NOTES.md) — Preserved detailed setup, usage, architecture, and development notes from the earlier README.
+- [apps](apps) — Separate application variants
+- [offline-sources](offline-sources) — Project entry point and supporting files
 
-## Getting started
+[Detailed setup, usage, and development notes](PROJECT_NOTES.md) preserve the previous project documentation.
 
-Open the app folder you want and follow its own build notes. For the quickest look, open the legacy walkthrough in any browser:
+## Repository layout
 
-```sh
-cd apps/arch-wizard-legacy
-xdg-open index.html
-```
+| Path | Role |
+| --- | --- |
+| [LICENSES/](LICENSES/) | Component license texts (2 tracked entries). |
+| [apps/](apps/) | Separate application variants (86 tracked entries). |
+| [docs/](docs/) | Project documentation, decisions, and reference material (10 tracked entries). |
+| [iso/](iso/) | Project-specific iso components (1 tracked entries). |
+| [offline-sources/](offline-sources/) | Project-specific offline-sources components (10 tracked entries). |
+| [vm/](vm/) | Project-specific vm components (1 tracked entries). |
 
-## Safety first
+## Scope and current limits
 
-The wizard is designed around one rule: never touch a disk the user has not clearly confirmed. See [docs/safety_wizard_implementation_plan.md](docs/safety_wizard_implementation_plan.md) for the full design and [docs/vm_test_plan.md](docs/vm_test_plan.md) for how it is tested in virtual machines.
+The app variants and archived ArchWiki material have separate dependency and documentation licenses. Disk operations require careful review of the selected device.
 
 ## License
 
-Released under the [MIT License](LICENSE).
-
-<sub>Arch Linux is a trademark of its respective owners. This is an independent community project.</sub>
+Original project code retains **MIT** terms in [LICENSE](LICENSE). Third-party libraries, media, data, models, and tools retain their own terms. See the [license review](docs/LICENSE_REVIEW.md) and [dependency inventory](docs/DEPENDENCIES.csv).
