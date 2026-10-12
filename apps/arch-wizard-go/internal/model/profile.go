@@ -54,9 +54,13 @@ type SafetyProfile struct {
 	// AudioTarget: the primary audio output route.
 	// Values: "internal", "hdmi", "usb-headset", "bluetooth"
 	AudioTarget string `json:"audioTarget"`
+
+	// Hyprland: whether the user wants to install the Hyprland Wayland compositor.
+	// Values: "hyprland-yes", "hyprland-no"
+	Hyprland string `json:"hyprland"`
 }
 
-// IsComplete returns true when all 13 profile fields have been answered.
+// IsComplete returns true when all 14 profile fields have been answered.
 func (p *SafetyProfile) IsComplete() bool {
 	return p.InstallCard != "" &&
 		p.GuideDevice != "" &&
@@ -70,7 +74,8 @@ func (p *SafetyProfile) IsComplete() bool {
 		p.BootloaderChoice != "" &&
 		p.NetworkPath != "" &&
 		p.SwapStrategy != "" &&
-		p.AudioTarget != ""
+		p.AudioTarget != "" &&
+		p.Hyprland != ""
 }
 
 // Tags returns a flat list of all profile value strings, used for
@@ -90,6 +95,7 @@ func (p *SafetyProfile) Tags() []string {
 		p.NetworkPath,
 		p.SwapStrategy,
 		p.AudioTarget,
+		p.Hyprland,
 	}
 }
 

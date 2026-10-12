@@ -517,6 +517,8 @@ func (wa *WizardApp) applyChoice(ch model.Choice) {
 		p.SwapStrategy = ch.Key
 	case "AudioTarget":
 		p.AudioTarget = ch.Key
+	case "Hyprland":
+		p.Hyprland = ch.Key
 	}
 }
 

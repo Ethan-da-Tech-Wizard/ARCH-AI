@@ -130,7 +130,7 @@
           <!-- Welcome and Description -->
           <StackPanel Spacing="8">
             <TextBlock Text="Arch Linux Installation Safety Profile" FontSize="30" FontWeight="Bold" Foreground="White"/>
-            <TextBlock Text="Answer the 12 profile questions below. This creates your machine safety profile and customizes commands. All questions must be answered to begin." 
+            <TextBlock Text="Answer the 13 profile questions below. This creates your machine safety profile and customizes commands. All questions must be answered to begin." 
                        TextWrapping="Wrap" FontSize="16" Foreground="#8a99a0"/>
           </StackPanel>
 
@@ -142,12 +142,12 @@
               <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,10">
                 <TextBlock Text="Setup Questionnaire" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
                 <Border x:Name="ProfileCounterBorder" Grid.Column="1" CornerRadius="12" Padding="10,4" Background="rgba(157, 73, 50, 0.1)">
-                  <TextBlock x:Name="ProfileCounterText" Text="0 of 12 answered" FontSize="12" FontWeight="Bold" Foreground="#9d4932" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="ProfileCounterText" Text="0 of 13 answered" FontSize="12" FontWeight="Bold" Foreground="#9d4932" VerticalAlignment="Center"/>
                 </Border>
               </Grid>
 
               <!-- Form Grid -->
-              <UniformGrid x:Name="ProfileFormGrid" Columns="2" Rows="6">
+              <UniformGrid x:Name="ProfileFormGrid" Columns="2">
                 
                 <!-- Q1: Guide Device -->
                 <StackPanel Spacing="6" Margin="10,8">
@@ -310,6 +310,19 @@
                     <ComboBoxItem Content="USB headset / USB card" Tag="usb-headset"/>
                     <ComboBoxItem Content="Bluetooth audio" Tag="bluetooth"/>
                     <ComboBoxItem Content="Unsure" Tag="unknown"/>
+                  </ComboBox>
+                </StackPanel>
+
+                <!-- Q13: Install Hyprland (Wayland)? -->
+                <StackPanel Spacing="6" Margin="10,8">
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <TextBlock Text="13. Install Hyprland (Wayland)?" FontWeight="Bold" FontSize="13" Foreground="White"/>
+                    <Button Classes="secondary" Content="ⓘ" Width="20" Height="20" Padding="0" BorderThickness="0" Background="Transparent" Click="OnShowInfoClick" Tag="hyprland"/>
+                  </StackPanel>
+                  <ComboBox x:Name="ComboHyprland" HorizontalAlignment="Stretch" SelectionChanged="OnProfileSelectionChanged">
+                    <ComboBoxItem Content="Yes, install Hyprland" Tag="hyprland"/>
+                    <ComboBoxItem Content="Xfce (X11)" Tag="xfce"/>
+                    <ComboBoxItem Content="No Desktop / CLI Only" Tag="none"/>
                   </ComboBox>
                 </StackPanel>
               </UniformGrid>

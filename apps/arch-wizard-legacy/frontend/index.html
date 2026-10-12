@@ -31,14 +31,14 @@
           <p class="eyebrow">Before you begin</p>
           <h2>Describe the installation target first</h2>
           <p class="intro-desc">
-            To prevent critical data loss and keep you focused on your actual target layout, answer these 12 safety questions. The walkthrough will filter out commands that do not apply to your system.
+            To prevent critical data loss and keep you focused on your actual target layout, answer these 13 safety questions. The walkthrough will filter out commands that do not apply to your system.
           </p>
         </div>
 
         <div class="profile-card">
           <div class="profile-header-summary">
             <h3>Safety Profile Configuration</h3>
-            <span id="profile-answers-counter" class="answers-counter">0 of 12 answered</span>
+            <span id="profile-answers-counter" class="answers-counter">0 of 13 answered</span>
           </div>
 
           <form id="profile-form" class="profile-form">
@@ -169,6 +169,16 @@
                 <option value="usb-headset">USB headset or USB audio</option>
                 <option value="bluetooth">Bluetooth audio</option>
                 <option value="unknown">Unknown / not checked yet</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Install Hyprland (Wayland)? <button type="button" class="info-btn" data-help="hyprland" title="Learn more">ⓘ</button></span>
+              <select name="hyprland">
+                <option value="">Choose one</option>
+                <option value="hyprland">Yes, install Hyprland</option>
+                <option value="xfce">Xfce (X11)</option>
+                <option value="none">No Desktop / CLI Only</option>
               </select>
             </label>
           </form>

@@ -8,6 +8,31 @@
       "body": "## Before You Start\n\nThis wizard walks you through installing Arch Linux step by step. Before any command is run, read this entire slide.\n\n**What you need:**\n- A USB flash drive (8 GB or larger) with the Arch Linux ISO written to it\n- A second screen, phone, or tablet to view this guide while working in the terminal\n- A stable internet connection (wired Ethernet is easiest)\n- At least 20 GB of free space on your target disk\n- Time — a careful first install takes 45–90 minutes\n\n**What this wizard does NOT do automatically:**\n- It does not run commands for you\n- It does not connect to your machine\n- It shows you exactly what to type and explains every word\n\n**The most important rule:** Never type a command you do not understand. Every command on every slide is explained word-by-word. Read the explanation before you copy anything."
     },
     {
+      "id": "before-you-start-hyprland-choice",
+      "title": "Select Desktop / Window Manager",
+      "slideType": "choice",
+      "tags": [],
+      "body": "Choose whether you want to install the modern Wayland-based Hyprland tiling window manager. This choice is mandatory and determines whether Hyprland packages and start instructions are included in the walkthrough.",
+      "choices": [
+        {
+          "key": "hyprland-yes",
+          "label": "Hyprland (Wayland)",
+          "symbol": "✨",
+          "description": "Install Hyprland, a dynamic tiling Wayland compositor that is highly customizable and features beautiful animations.",
+          "isDefault": true,
+          "profileField": "Hyprland"
+        },
+        {
+          "key": "hyprland-no",
+          "label": "No Desktop / CLI Only",
+          "symbol": "📟",
+          "description": "Skip installing a graphical environment. The installation will finish with a standard command-line interface.",
+          "isDefault": false,
+          "profileField": "Hyprland"
+        }
+      ]
+    },
+    {
       "id": "before-you-start-usb-prep",
       "title": "Prepare Your Bootable USB",
       "slideType": "info",
@@ -1472,6 +1497,51 @@
       ]
     },
     {
+      "id": "configure-hyprland",
+      "title": "Configure System: Install Hyprland",
+      "slideType": "command",
+      "tags": [
+        "hyprland-yes"
+      ],
+      "body": "Install the Hyprland Wayland compositor along with the kitty terminal emulator (used as the default terminal in Hyprland's config) and xdg-desktop-portal-hyprland for desktop integration.",
+      "commands": [
+        {
+          "raw": "pacman -S hyprland kitty xdg-desktop-portal-hyprland",
+          "dangerLevel": "install",
+          "whySpaces": "Spaces separate: the program (pacman), the flag (-S), and the packages being installed (hyprland, kitty, and xdg-desktop-portal-hyprland).",
+          "expectedOutput": "pacman resolves dependencies, prompts for confirmation, and installs the packages.",
+          "failureOutput": "If package is not found or installation fails, check your network connection inside chroot.",
+          "tokens": [
+            {
+              "text": "pacman",
+              "role": "program",
+              "explanation": "pacman is the package manager for Arch Linux."
+            },
+            {
+              "text": "-S",
+              "role": "flag",
+              "explanation": "-S tells pacman to sync and install the specified packages."
+            },
+            {
+              "text": "hyprland",
+              "role": "package",
+              "explanation": "The main packages for the Hyprland tiling Wayland compositor."
+            },
+            {
+              "text": "kitty",
+              "role": "package",
+              "explanation": "A fast, GPU-accelerated terminal emulator, required as it is Hyprland's default terminal."
+            },
+            {
+              "text": "xdg-desktop-portal-hyprland",
+              "role": "package",
+              "explanation": "Desktop portal backend for Hyprland, required for screensharing and screenshots."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "first-boot-exit-reboot",
       "title": "First Boot: Exit chroot and Reboot",
       "slideType": "command",
@@ -1526,6 +1596,31 @@
               "text": "reboot",
               "role": "program",
               "explanation": "reboot is the command that initiates a system restart. It signals systemd to stop all services, unmount filesystems, and restart the computer. After reboot runs, the system shuts down completely and then powers back on, loading whatever is first in the firmware boot order — which should now be your installed Arch Linux system."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-boot-start-hyprland",
+      "title": "First Boot: Start Hyprland",
+      "slideType": "command",
+      "tags": [
+        "hyprland-yes"
+      ],
+      "body": "Once you have rebooted and logged in at the tty command-line prompt using your normal user credentials (not root), start the Hyprland compositor.",
+      "commands": [
+        {
+          "raw": "Hyprland",
+          "dangerLevel": "safe",
+          "whySpaces": "No spaces — this is a single program command.",
+          "expectedOutput": "The command-line screen disappears and the graphical Hyprland session starts with a default layout. Press Super+Q (usually the Windows key + Q) to open kitty terminal.",
+          "failureOutput": "If Hyprland fails to start, verify your GPU drivers and Wayland compatibility.",
+          "tokens": [
+            {
+              "text": "Hyprland",
+              "role": "program",
+              "explanation": "Starts the Hyprland compositor. Capital H is required."
             }
           ]
         }

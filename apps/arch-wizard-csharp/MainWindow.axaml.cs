@@ -78,6 +78,10 @@ namespace src_avalonia
             { "audioTarget", (
                 "Audio playback route", 
                 "Arch Linux does not configure audio out of the box. You must install sound server software (like PipeWire or PulseAudio):\n\n• Internal Speakers / Analogue Jacks: Requires base audio drivers (alsa-utils and pipewire-alsa).\n• HDMI / DisplayPort: Sound travels through your graphics card's cable to your monitor or TV. Requires configuring digital output channels.\n• USB Headsets / Bluetooth: Requires installing Bluetooth managers (bluez, bluez-utils) and audio protocol controllers (like WirePlumber) so the system can dynamically route sound to external devices when connected."
+            ) },
+            { "hyprland", (
+                "Install Hyprland",
+                "Hyprland is a modern dynamic tiling Wayland compositor that features fluid animations, window rounding, and glassmorphic visuals.\n\n• Yes, install Hyprland: The guide will show you how to install Hyprland, its dependencies, kitty terminal, and configure the desktop session.\n• Xfce (X11): The guide will install the classic Xfce desktop environment and LightDM login manager.\n• No Desktop / CLI Only: The guide will skip installing a graphical desktop and keep the system CLI-only."
             ) }
         };
 
@@ -163,6 +167,7 @@ namespace src_avalonia
             ComboNetwork.SelectedIndex = GetSelectedIndexForTag(ComboNetwork, _profile.NetworkPath);
             ComboSwap.SelectedIndex = GetSelectedIndexForTag(ComboSwap, _profile.SwapStrategy);
             ComboAudio.SelectedIndex = GetSelectedIndexForTag(ComboAudio, _profile.AudioTarget);
+            ComboHyprland.SelectedIndex = GetSelectedIndexForTag(ComboHyprland, _profile.Hyprland);
 
             UpdateProfileCount();
         }
@@ -204,6 +209,7 @@ namespace src_avalonia
                 else if (name == "ComboNetwork") _profile.NetworkPath = tag;
                 else if (name == "ComboSwap") _profile.SwapStrategy = tag;
                 else if (name == "ComboAudio") _profile.AudioTarget = tag;
+                else if (name == "ComboHyprland") _profile.Hyprland = tag;
             }
 
             UpdateProfileCount();
@@ -224,15 +230,16 @@ namespace src_avalonia
             if (!string.IsNullOrEmpty(_profile.NetworkPath)) count++;
             if (!string.IsNullOrEmpty(_profile.SwapStrategy)) count++;
             if (!string.IsNullOrEmpty(_profile.AudioTarget)) count++;
-
+            if (!string.IsNullOrEmpty(_profile.Hyprland)) count++;
+ 
             if (ProfileCounterText != null)
             {
-                ProfileCounterText.Text = $"{count} of 12 answered";
+                ProfileCounterText.Text = $"{count} of 13 answered";
             }
-
+ 
             if (ProfileCounterBorder != null && ProfileCounterText != null)
             {
-                if (count == 12)
+                if (count == 13)
                 {
                     ProfileCounterText.Foreground = Brushes.LightGreen;
                     ProfileCounterBorder.Background = new SolidColorBrush(Color.FromArgb(30, 94, 116, 69));
@@ -243,10 +250,10 @@ namespace src_avalonia
                     ProfileCounterBorder.Background = new SolidColorBrush(Color.FromArgb(20, 157, 73, 50));
                 }
             }
-
+ 
             if (BtnBeginWizard != null)
             {
-                BtnBeginWizard.IsEnabled = (count == 12);
+                BtnBeginWizard.IsEnabled = (count == 13);
             }
         }
 
@@ -399,6 +406,14 @@ namespace src_avalonia
             // Loop over sections to compile milestones and commands
             foreach (var section in _lessonsDb.Sections)
             {
+                if (_profile.Hyprland == "none")
+                {
+                    if (section.Title == "Graphical Desktop" || section.Title == "Firefox" || section.Title == "Audio")
+                    {
+                        continue;
+                    }
+                }
+
                 var visibleBlocks = GetVisibleBlocks(section);
                 var visibleCommands = GetVisibleCommands(section);
 
@@ -443,15 +458,22 @@ namespace src_avalonia
 
         private List<Block> GetVisibleBlocks(Section section)
         {
-            return section.Blocks.Where(b => BranchMatchesProfile(b.Branch)).ToList();
+            return section.Blocks.Where(b => BranchMatchesProfile(b.Branch) && DesktopMatchesProfile(b.Desktop)).ToList();
         }
 
         private List<Command> GetVisibleCommands(Section section)
         {
             return section.Commands.Where(c => BranchMatchesProfile(c.Branch) &&
+                                               DesktopMatchesProfile(c.Desktop) &&
                                                DiskStrategyCommandVisible(section.Title, c) &&
                                                SwapStrategyCommandVisible(c) &&
                                                NetworkPathCommandVisible(c)).ToList();
+        }
+
+        private bool DesktopMatchesProfile(string? desktop)
+        {
+            if (string.IsNullOrEmpty(desktop)) return true;
+            return desktop == _profile.Hyprland;
         }
 
         private bool BranchMatchesProfile(string? branch)

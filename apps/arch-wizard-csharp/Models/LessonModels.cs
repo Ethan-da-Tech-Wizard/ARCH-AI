@@ -28,6 +28,9 @@ namespace src_avalonia.Models
 
         [JsonPropertyName("branch")]
         public string? Branch { get; set; }
+
+        [JsonPropertyName("desktop")]
+        public string? Desktop { get; set; }
     }
 
     public class Command
@@ -55,6 +58,9 @@ namespace src_avalonia.Models
 
         [JsonPropertyName("branch")]
         public string? Branch { get; set; }
+
+        [JsonPropertyName("desktop")]
+        public string? Desktop { get; set; }
     }
 
     public class Section

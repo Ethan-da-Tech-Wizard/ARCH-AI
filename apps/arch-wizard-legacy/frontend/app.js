@@ -576,6 +576,11 @@ const officialSources = {
     label: "Arch package: arch-wiki-lite",
     url: "https://archlinux.org/packages/extra/any/arch-wiki-lite/",
     note: "Official package for console-searchable ArchWiki text."
+  },
+  hyprland: {
+    label: "ArchWiki: Hyprland",
+    url: "https://wiki.archlinux.org/title/Hyprland",
+    note: "Official ArchWiki page for installing and starting Hyprland."
   }
 };
 
@@ -1941,12 +1946,26 @@ insertSectionAfter("First Boot", {
     {
       type: "explain",
       title: "Why this path uses Xfce",
-      text: "Xfce is a practical beginner default because it is lighter than many full desktop environments, has a conventional panel/menu/window layout, and is available as an official Arch package group."
+      text: "Xfce is a practical beginner default because it is lighter than many full desktop environments, has a conventional panel/menu/window layout, and is available as an official Arch package group.",
+      desktop: "xfce"
+    },
+    {
+      type: "explain",
+      title: "Why this path uses Hyprland",
+      text: "Hyprland is a modern dynamic tiling Wayland compositor that provides smooth animations, rounded corners, and a highly customizable workspace configuration. Unlike Xfce, it runs natively on Wayland without the X11 server overhead.",
+      desktop: "hyprland"
     },
     {
       type: "explain",
       title: "Xorg, Xfce, and LightDM roles",
-      text: "Xorg provides the graphical display server. Xfce provides the desktop session. LightDM provides the graphical login screen, and lightdm-gtk-greeter provides the visible login UI."
+      text: "Xorg provides the graphical display server. Xfce provides the desktop session. LightDM provides the graphical login screen, and lightdm-gtk-greeter provides the visible login UI.",
+      desktop: "xfce"
+    },
+    {
+      type: "explain",
+      title: "Hyprland compositor components",
+      text: "Hyprland acts as the display server and window manager. Kitty is a fast, GPU-accelerated terminal emulator that acts as the default terminal (opened with Super+Q). XDG Desktop Portal Hyprland enables screen sharing, file dialogs, and desktop integration under Wayland.",
+      desktop: "hyprland"
     },
     {
       type: "checkpoint",
@@ -1970,6 +1989,7 @@ insertSectionAfter("First Boot", {
     },
     {
       label: "Install Xfce desktop path",
+      desktop: "xfce",
       sources: sourceRefs("xorg", "xfce", "lightdm", "xorgServerPackage", "xfce4Group", "lightdmPackage", "lightdmGtkGreeterPackage", "firefox", "pipewire", "wireplumber", "pacman"),
       command: "sudo pacman -S xorg-server xfce4 lightdm lightdm-gtk-greeter firefox pipewire pipewire-pulse wireplumber pavucontrol",
       purpose: "Installs the graphical display server, Xfce desktop group, graphical login manager, browser, PipeWire audio stack, and a volume-control tool.",
@@ -2003,6 +2023,7 @@ insertSectionAfter("First Boot", {
     },
     {
       label: "Enable the graphical login screen",
+      desktop: "xfce",
       sources: sourceRefs("lightdm", "displayManager", "systemctlMan"),
       command: "sudo systemctl enable lightdm",
       purpose: "Makes LightDM start automatically during boot so the user sees a graphical login screen.",
@@ -2020,6 +2041,7 @@ insertSectionAfter("First Boot", {
     },
     {
       label: "Start LightDM immediately",
+      desktop: "xfce",
       sources: sourceRefs("lightdm", "displayManager", "systemctlMan"),
       command: "sudo systemctl start lightdm",
       purpose: "Starts the graphical login screen without waiting for another reboot.",
@@ -2037,6 +2059,7 @@ insertSectionAfter("First Boot", {
     },
     {
       label: "Check LightDM status",
+      desktop: "xfce",
       sources: sourceRefs("lightdm", "systemctlMan"),
       command: "systemctl status lightdm",
       purpose: "Shows whether the display manager is running or failed.",
@@ -2052,6 +2075,7 @@ insertSectionAfter("First Boot", {
     },
     {
       label: "Confirm the desktop session after login",
+      desktop: "xfce",
       sources: sourceRefs("xfce", "xorg"),
       command: "echo $XDG_CURRENT_DESKTOP",
       purpose: "Prints the current desktop environment name from inside a terminal opened after graphical login.",
@@ -2065,6 +2089,7 @@ insertSectionAfter("First Boot", {
     },
     {
       label: "Open the Xfce terminal",
+      desktop: "xfce",
       sources: sourceRefs("xfce"),
       command: "xfce4-terminal",
       purpose: "Starts the terminal emulator installed with the Xfce desktop group.",
@@ -2096,7 +2121,56 @@ insertSectionAfter("First Boot", {
         ["reboot", "A command-line link that requests systemd to restart the system."]
       ],
       expected: "After boot, a LightDM graphical login screen appears without manually running startx or systemctl start lightdm.",
-      fails: "If the system returns to a text login, log in and run systemctl status lightdm."
+      fails: "If the system returns to a text login, log in and run systemctl status lightdm.",
+      desktop: "xfce"
+    },
+    {
+      label: "Install Hyprland desktop path",
+      desktop: "hyprland",
+      sources: sourceRefs("hyprland", "firefox", "pipewire", "wireplumber", "pacman"),
+      command: "sudo pacman -S hyprland kitty xdg-desktop-portal-hyprland firefox pipewire pipewire-pulse wireplumber pavucontrol",
+      purpose: "Installs the Hyprland Wayland compositor, Kitty terminal, XDG desktop portal, browser, PipeWire audio stack, and a volume-control tool.",
+      words: [
+        ["sudo", "Superuser Do. Runs pacman with administrative privileges."],
+        [" ", "A space character used to separate the elevation utility from its target command."],
+        ["pacman", "Package Manager. The official package manager utility for Arch Linux."],
+        [" ", "A space character used to separate the package manager from its options flag."],
+        ["-S", "Sync. The command flag that downloads and installs packages from synchronized remote repositories."],
+        [" ", "A space character used to separate option flags from the package list."],
+        ["hyprland", "The dynamic tiling Wayland compositor."],
+        [" ", "A space character used to separate packages."],
+        ["kitty", "A fast, GPU-accelerated terminal emulator that acts as the default terminal in Hyprland."],
+        [" ", "A space character used to separate packages."],
+        ["xdg-desktop-portal-hyprland", "A backend implementation specifically for Hyprland to handle screen sharing, etc."]
+      ],
+      expected: "pacman shows packages and asks for confirmation. Accept the defaults and type Y to install.",
+      fails: "If downloads fail, verify network connectivity and mirrors."
+    },
+    {
+      label: "Start Hyprland from the console",
+      desktop: "hyprland",
+      sources: sourceRefs("hyprland"),
+      command: "Hyprland",
+      purpose: "Starts the Hyprland graphical compositor and session from the tty login terminal.",
+      words: [
+        ["Hyprland", "Starts the compositor executable."]
+      ],
+      expected: "The screen switches to the graphical Hyprland workspace environment. Open a terminal using Super+Q.",
+      fails: "If it fails, confirm you are running from a real tty console and check logs or GPU drivers."
+    },
+    {
+      label: "Confirm the desktop session",
+      desktop: "hyprland",
+      sources: sourceRefs("hyprland"),
+      command: "echo $XDG_CURRENT_DESKTOP",
+      purpose: "Prints the active desktop session environment name.",
+      words: [
+        ["echo", "Prints text output."],
+        [" ", "A space character."],
+        ["$XDG_CURRENT_DESKTOP", "The shell environment variable containing the active desktop/compositor session name."]
+      ],
+      expected: "Output is Hyprland.",
+      fails: "If it is empty, make sure you are running inside a terminal inside the Hyprland graphical environment."
     }
   ],
   terms: ["desktop environment", "display server", "Xorg", "Xfce", "display manager", "LightDM", "greeter", "session", "Firefox", "PipeWire", "WirePlumber"]
@@ -5875,6 +5949,17 @@ const profileDecisionCatalog = [
       ["bluetooth", "Bluetooth audio", "Choose this only after the basic PipeWire stack works.", "Bluetooth-specific steps stay separate because they add pairing and radio state."],
       ["unknown", "Unknown / not checked yet", "Choose this until the target output/input device is known.", "Specific audio troubleshooting paths stay secondary."]
     ]
+  },
+  {
+    field: "hyprland",
+    title: "Install Hyprland",
+    defaultValue: "none",
+    whyDefault: "Default is no desktop environment to keep the base system installation clean and minimal.",
+    options: [
+      ["none", "No Desktop / CLI Only", "Choose this to install a minimal CLI-only system without any graphical desktop.", "Graphical Desktop, browser, and audio-specific configurations are hidden."],
+      ["hyprland", "Yes, install Hyprland", "Choose this to install the modern Wayland-based Hyprland compositor.", "Xfce and LightDM-specific desktop paths are hidden."],
+      ["xfce", "Xfce (X11)", "Choose this to install the traditional lightweight X11-based Xfce desktop.", "Hyprland and Wayland-specific desktop paths are hidden."]
+    ]
   }
 ];
 
@@ -6822,12 +6907,17 @@ function branchMatchesProfile(branch) {
   return branch === activeBootloaderBranch();
 }
 
+function desktopMatchesProfile(desktop) {
+  if (!desktop) return true;
+  return desktop === setupProfile.hyprland;
+}
+
 function visibleBlocksForSection(section) {
-  return (section.blocks || []).filter((block) => branchMatchesProfile(block.branch));
+  return (section.blocks || []).filter((block) => branchMatchesProfile(block.branch) && desktopMatchesProfile(block.desktop));
 }
 
 function visibleCommandsForSection(section) {
-  return (section.commands || []).filter((command) => branchMatchesProfile(command.branch) && diskStrategyCommandVisible(section, command) && swapStrategyCommandVisible(command));
+  return (section.commands || []).filter((command) => branchMatchesProfile(command.branch) && desktopMatchesProfile(command.desktop) && diskStrategyCommandVisible(section, command) && swapStrategyCommandVisible(command));
 }
 
 function sectionBranchNotice(section) {
@@ -7280,7 +7370,7 @@ function checkProfileCompletion() {
     }
   });
 
-  profileAnswersCounter.textContent = `${answeredCount} of 12 answered`;
+  profileAnswersCounter.textContent = `${answeredCount} of ${selectElements.length} answered`;
   
   if (answeredCount === selectElements.length) {
     profileAnswersCounter.classList.add("complete");
@@ -7369,6 +7459,12 @@ function computeApplicableSteps() {
 
   // Step 2: Loop over sections to compile milestones and commands
   sections.forEach((section) => {
+    if (setupProfile.hyprland === "none") {
+      if (section.title === "Graphical Desktop" || section.title === "Firefox" || section.title === "Audio") {
+        return;
+      }
+    }
+
     const visibleBlocks = visibleBlocksForSection(section);
     const visibleCommands = visibleCommandsForSection(section);
 
@@ -8507,6 +8603,19 @@ const profileHelpDetails = {
         <li><strong>HDMI / DisplayPort audio:</strong> Sound is routed over your display cable to monitor speakers.</li>
         <li><strong>USB headset or USB audio:</strong> Uses a separate USB soundcard device class.</li>
         <li><strong>Bluetooth audio:</strong> Wireless routing. Requires enabling the <code>bluetooth</code> system service and installing Bluetooth audio profile helpers.</li>
+      </ul>
+    `
+  },
+  hyprland: {
+    title: "Install Hyprland",
+    body: `
+      <p><strong>What this means:</strong> Choose whether you want to install a graphical interface, and specifically the modern Wayland-native Hyprland compositor.</p>
+      <p><strong>Why it matters:</strong> This choice customizes the post-installation phase of the walkthrough, showing you the exact packages to install for your selected desktop or keeping the guide minimal for CLI-only setups.</p>
+      <p><strong>Option Breakdown:</strong></p>
+      <ul>
+        <li><strong>Yes, install Hyprland:</strong> Installs the Hyprland dynamic tiling window manager, Kitty terminal emulator, and Wayland compatibility portals. Run the <code>Hyprland</code> command from the CLI after first boot to start your graphical session.</li>
+        <li><strong>Xfce (X11):</strong> Installs the classic, lightweight X11-based Xfce desktop environment and the LightDM login screen greeter.</li>
+        <li><strong>No Desktop / CLI Only:</strong> Skips all graphical, browser, and audio configurations, ending the installation guide at a clean shell command prompt.</li>
       </ul>
     `
   }

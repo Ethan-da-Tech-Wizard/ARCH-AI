@@ -4253,12 +4253,26 @@
         {
           "type": "explain",
           "title": "Why this path uses Xfce",
-          "text": "Xfce is a practical beginner default because it is lighter than many full desktop environments, has a conventional panel/menu/window layout, and is available as an official Arch package group."
+          "text": "Xfce is a practical beginner default because it is lighter than many full desktop environments, has a conventional panel/menu/window layout, and is available as an official Arch package group.",
+          "desktop": "xfce"
+        },
+        {
+          "type": "explain",
+          "title": "Why this path uses Hyprland",
+          "text": "Hyprland is a modern dynamic tiling Wayland compositor that provides smooth animations, rounded corners, and a highly customizable workspace configuration. Unlike Xfce, it runs natively on Wayland without the X11 server overhead.",
+          "desktop": "hyprland"
         },
         {
           "type": "explain",
           "title": "Xorg, Xfce, and LightDM roles",
-          "text": "Xorg provides the graphical display server. Xfce provides the desktop session. LightDM provides the graphical login screen, and lightdm-gtk-greeter provides the visible login UI."
+          "text": "Xorg provides the graphical display server. Xfce provides the desktop session. LightDM provides the graphical login screen, and lightdm-gtk-greeter provides the visible login UI.",
+          "desktop": "xfce"
+        },
+        {
+          "type": "explain",
+          "title": "Hyprland compositor components",
+          "text": "Hyprland acts as the display server and window manager. Kitty is a fast, GPU-accelerated terminal emulator that acts as the default terminal (opened with Super+Q). XDG Desktop Portal Hyprland enables screen sharing, file dialogs, and desktop integration under Wayland.",
+          "desktop": "hyprland"
         },
         {
           "type": "checkpoint",
@@ -4302,6 +4316,7 @@
         },
         {
           "label": "Install Xfce desktop path",
+          "desktop": "xfce",
           "sources": [
             {
               "label": "ArchWiki: Xorg",
@@ -4468,6 +4483,7 @@
         },
         {
           "label": "Enable the graphical login screen",
+          "desktop": "xfce",
           "sources": [
             {
               "label": "ArchWiki: LightDM",
@@ -4522,6 +4538,7 @@
         },
         {
           "label": "Start LightDM immediately",
+          "desktop": "xfce",
           "sources": [
             {
               "label": "ArchWiki: LightDM",
@@ -4576,6 +4593,7 @@
         },
         {
           "label": "Check LightDM status",
+          "desktop": "xfce",
           "sources": [
             {
               "label": "ArchWiki: LightDM",
@@ -4617,6 +4635,7 @@
         },
         {
           "label": "Confirm the desktop session after login",
+          "desktop": "xfce",
           "sources": [
             {
               "label": "ArchWiki: Xfce",
@@ -4650,6 +4669,7 @@
         },
         {
           "label": "Open the Xfce terminal",
+          "desktop": "xfce",
           "sources": [
             {
               "label": "ArchWiki: Xfce",
@@ -4695,6 +4715,7 @@
         },
         {
           "label": "Reboot into the graphical login",
+          "desktop": "xfce",
           "sources": [
             {
               "label": "Manual: systemctl(1)",
@@ -4725,6 +4746,93 @@
           ],
           "expected": "After boot, a LightDM graphical login screen appears without manually running startx or systemctl start lightdm.",
           "fails": "If the system returns to a text login, log in and run systemctl status lightdm."
+        },
+        {
+          "label": "Install Hyprland desktop path",
+          "desktop": "hyprland",
+          "sources": [
+            {
+              "label": "ArchWiki: Hyprland",
+              "url": "https://wiki.archlinux.org/title/Hyprland",
+              "note": "Official ArchWiki page for installing and starting Hyprland."
+            }
+          ],
+          "command": "sudo pacman -S hyprland kitty xdg-desktop-portal-hyprland firefox pipewire pipewire-pulse wireplumber pavucontrol pipewire-bluetooth",
+          "purpose": "Installs the Hyprland Wayland compositor, Kitty terminal, XDG desktop portal, browser, PipeWire audio stack, volume-control tool, and Bluetooth audio support.",
+          "words": [
+            [
+              "sudo",
+              "Superuser Do. Runs pacman with administrative privileges."
+            ],
+            [
+              "pacman",
+              "Package Manager. The official package manager utility for Arch Linux."
+            ],
+            [
+              "-S",
+              "Sync. The command flag that downloads and installs packages from synchronized remote repositories."
+            ],
+            [
+              "hyprland",
+              "The dynamic tiling Wayland compositor."
+            ],
+            [
+              "kitty",
+              "A fast, GPU-accelerated terminal emulator that acts as the default terminal in Hyprland."
+            ],
+            [
+              "xdg-desktop-portal-hyprland",
+              "A backend implementation specifically for Hyprland to handle screen sharing, etc."
+            ]
+          ],
+          "expected": "pacman shows packages and asks for confirmation. Accept the defaults and type Y to install.",
+          "fails": "If downloads fail, verify network connectivity and mirrors."
+        },
+        {
+          "label": "Start Hyprland from the console",
+          "desktop": "hyprland",
+          "sources": [
+            {
+              "label": "ArchWiki: Hyprland",
+              "url": "https://wiki.archlinux.org/title/Hyprland",
+              "note": "Official ArchWiki page for starting Hyprland."
+            }
+          ],
+          "command": "Hyprland",
+          "purpose": "Starts the Hyprland graphical compositor and session from the tty login terminal.",
+          "words": [
+            [
+              "Hyprland",
+              "Starts the compositor executable."
+            ]
+          ],
+          "expected": "The screen switches to the graphical Hyprland workspace environment. Open a terminal using Super+Q.",
+          "fails": "If it fails, confirm you are running from a real tty console and check logs or GPU drivers."
+        },
+        {
+          "label": "Confirm the desktop session",
+          "desktop": "hyprland",
+          "sources": [
+            {
+              "label": "ArchWiki: Hyprland",
+              "url": "https://wiki.archlinux.org/title/Hyprland",
+              "note": "Official ArchWiki page for starting Hyprland."
+            }
+          ],
+          "command": "echo $XDG_CURRENT_DESKTOP",
+          "purpose": "Prints the active desktop session environment name.",
+          "words": [
+            [
+              "echo",
+              "Prints text output."
+            ],
+            [
+              "$XDG_CURRENT_DESKTOP",
+              "The shell environment variable containing the active desktop/compositor session name."
+            ]
+          ],
+          "expected": "Output is Hyprland.",
+          "fails": "If it is empty, make sure you are running inside a terminal inside the Hyprland graphical environment."
         }
       ],
       "terms": [

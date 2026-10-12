@@ -16,6 +16,7 @@ namespace src_avalonia.Models
         public string NetworkPath { get; set; } = string.Empty;
         public string SwapStrategy { get; set; } = string.Empty;
         public string AudioTarget { get; set; } = string.Empty;
+        public string Hyprland { get; set; } = string.Empty;
 
         public bool IsComplete()
         {
@@ -30,7 +31,8 @@ namespace src_avalonia.Models
                    !string.IsNullOrEmpty(BootloaderPath) &&
                    !string.IsNullOrEmpty(NetworkPath) &&
                    !string.IsNullOrEmpty(SwapStrategy) &&
-                   !string.IsNullOrEmpty(AudioTarget);
+                   !string.IsNullOrEmpty(AudioTarget) &&
+                   !string.IsNullOrEmpty(Hyprland);
         }
     }
 
